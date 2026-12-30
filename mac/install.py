@@ -200,6 +200,7 @@ def main():
     subprocess.run(['tar', '-xf', str(engine), '-C', str(o.to)], check=True)
     if not (o.to / 'wine/bin/wine').exists():
         sys.exit('the Wine engine has an unexpected layout')
+    subprocess.run([sys.executable, str(HERE / 'fix-sound.py'), str(o.to)], check=True)
     for f in ('run.sh', '../server/hogs-server.py'):
         shutil.copy(HERE / f, o.to)
     app = o.to / 'Hogs of War HD.app/Contents'

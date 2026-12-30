@@ -74,6 +74,8 @@ Then in the game: the same difficulty at the bottom of both main menus, multipla
 
 **Both** computers need the patch. When one player takes **Tommy's Trotters** and the other **Garlic Grunts**, you are allies against two computer teams. Any other nations give the usual battle against each other. The lobby shows only the two of you; the computer teams appear in the battle. They shoot at their best, and you can hurt your ally.
 
+**Installed on a Mac on 30 December 2026 or earlier?** Close the game, download this project again and in its folder run `python3 mac/fix-sound.py` (add your folder if it is not the usual one). It stops crashes in battle caused by a mistake in the sound mixer of Mach9 0.4.0. No reinstall, saves stay.
+
 ## Controls in battle
 
 | Key | Action |
@@ -88,7 +90,7 @@ Then in the game: the same difficulty at the bottom of both main menus, multipla
 | E | get in and out of vehicles |
 | R and F | gun up and down |
 
-Ctrl fires since 1.1. If you installed 1.0 on a Mac, set it in Options, Controls instead of installing again. On a Mac do not press Ctrl with the arrow keys: macOS switches desktops with them. Walk with W A S D.
+Ctrl fires since 1.1. If you installed 1.0 on a Mac, set it in Options, Controls. On a Mac do not press Ctrl with the arrow keys: macOS switches desktops with them. Walk with W A S D.
 
 ## Problems
 
@@ -104,7 +106,9 @@ Ctrl fires since 1.1. If you installed 1.0 on a Mac, set it in Options, Controls
 
 **Tested:** two copies of the game on a Mac agreed in every turn of the first six against the computer; victory and a second battle in a row; a usual network battle between a Mac and a Windows laptop; the Windows patch in Wine (install, repeat, update from 1.0, foreign version, empty folder); the Mac installer with a GOG copy, up to the loading of the game.
 
-**Not tested:** version 1.1 on real Windows; a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
+The Mac sound fix: a separate sound test made 4044 writes past the end of the buffer in 10 seconds before it and none after it.
+
+**Not tested:** the Mac sound fix in long play; version 1.1 on real Windows; a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
 
 **Known:** a second network battle in a row sometimes broke off; restarting the host's game helps. The pigs are silent in network battles, as in the original.
 
