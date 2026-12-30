@@ -1,6 +1,6 @@
 # Hogs of War HD Co-op
 
-**[English](README.en.md)**
+**[English](README.en.md)** · [История изменений](CHANGELOG.md)
 
 Hogs of War (2000), она же «Свиньи на войне» и «Война — свинское дело», в HD на Windows и на Mac с Apple silicon, и новый режим: **вдвоём по сети против ботов**.
 

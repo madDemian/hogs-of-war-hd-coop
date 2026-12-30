@@ -1,6 +1,6 @@
 # Hogs of War HD Co-op
 
-**[Русский](README.md)**
+**[Русский](README.md)** · [Changelog](CHANGELOG.md)
 
 Hogs of War (2000) in HD on Windows and on Apple silicon Macs, with a new mode: **two people over the network against the computer**.
 
