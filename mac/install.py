@@ -31,9 +31,6 @@ RUSSIAN = ('hogs-of-war-ru-1.1.1.zip', 'https://github.com/accidev/hogs-of-war-r
 DDRAW = 'bd66f5c383790fc9c81b962e2b595f74ff9448e130e59550ccc18cd2f8d22fd9'
 WINMM = '9d2bf7f573b195947cef8f83145748f9170ed15289888f6d731de67fb51dcdd5'
 
-CTRL = 524590  # in ddraw.dll, the table of extra keys: what both Ctrl do, here and two bytes on; 8 = look through the sight, 5 = fire
-DDRAW_CTRL = 'c12ee6a13194b0e013a8349a8272421e8d97ce0c593b42552806bf7d4ebcdb80'
-
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -107,11 +104,7 @@ def resources(setup):
             break
     if not ddraw or not ini:
         sys.exit('ddraw.dll was not found in the installer of the mod')
-    ddraw = bytearray(ddraw)
-    ddraw[CTRL] = ddraw[CTRL + 2] = 5
-    if sha(ddraw) != DDRAW_CTRL:
-        sys.exit('ddraw.dll with fire on Ctrl has a wrong checksum')
-    return bytes(ddraw), ini.decode('latin1').replace('\r\n', '\n')
+    return ddraw, ini.decode('latin1').replace('\r\n', '\n')
 
 
 def patched(exe, table):
@@ -200,7 +193,7 @@ def main():
     subprocess.run(['tar', '-xf', str(engine), '-C', str(o.to)], check=True)
     if not (o.to / 'wine/bin/wine').exists():
         sys.exit('the Wine engine has an unexpected layout')
-    subprocess.run([sys.executable, str(HERE / 'fix-sound.py'), str(o.to)], check=True)
+    subprocess.run([sys.executable, str(HERE / 'update.py'), str(o.to)], check=True)
     for f in ('run.sh', '../server/hogs-server.py'):
         shutil.copy(HERE / f, o.to)
     app = o.to / 'Hogs of War HD.app/Contents'
@@ -208,7 +201,7 @@ def main():
     (app / 'Resources').mkdir(exist_ok=True)
     shutil.copy(HERE / 'icon.icns', app / 'Resources')
     (app / 'Info.plist').write_bytes(plistlib.dumps(dict(CFBundleExecutable='run', CFBundleIconFile='icon', CFBundlePackageType='APPL',
-        CFBundleIdentifier='local.hogs-of-war-hd-coop', CFBundleName='Hogs of War HD', CFBundleShortVersionString='1.1')))
+        CFBundleIdentifier='local.hogs-of-war-hd-coop', CFBundleName='Hogs of War HD', CFBundleShortVersionString='1.2')))
     (app / 'MacOS/run').write_text('#!/bin/bash\nexec bash "$(dirname "$0")/../../../run.sh"\n')
     (app / 'MacOS/run').chmod(0o755)
     (o.to / 'unfinished').rename(o.to / 'installed')

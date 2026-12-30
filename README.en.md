@@ -13,6 +13,8 @@ The game is not included, you need your own copy. The HD picture is not made her
 | Network battle of two people against two computer teams | yes | yes |
 | Your own server for network games | yes, needs Python | yes, starts by itself |
 | Runs on M1 and later through Wine | – | yes |
+| Both Ctrl keys fire | yes | yes |
+| The mortar sight no longer looks at the ground when the camera is moved away | yes | yes |
 | Lighter grass and shadows for the Mac | – | yes |
 | 4 GB of memory for the game instead of 2 | yes | yes |
 
@@ -31,7 +33,7 @@ Windows 10 or 11 (64-bit), a DirectX 11 graphics card, about 4.5 GB of disk spac
 
 Windows may warn that the file has no paid signature: *More info*, *Run anyway*. You can also [build it yourself](#build).
 
-**Update from 1.0:** run the new `Hogs-Coop-Patch.exe` on the same folder. Saves and settings stay.
+**Update from 1.0 or 1.1:** run the new `Hogs-Coop-Patch.exe` on the same folder. Saves and settings stay.
 
 **Undo:** in the game folder delete `warhogs_.exe` and `ddraw.dll`, then take `.before-coop` off the names `warhogs_.exe.before-coop` and `ddraw.dll.before-coop`. Do this before you remove or reinstall the HD mod too.
 
@@ -74,7 +76,7 @@ Then in the game: the same difficulty at the bottom of both main menus, multipla
 
 **Both** computers need the patch. When one player takes **Tommy's Trotters** and the other **Garlic Grunts**, you are allies against two computer teams. Any other nations give the usual battle against each other. The lobby shows only the two of you; the computer teams appear in the battle. They shoot at their best, and you can hurt your ally.
 
-**Installed on a Mac on 30 December 2026 or earlier?** Close the game, download this project again and in its folder run `python3 mac/fix-sound.py` (add your folder if it is not the usual one). It stops crashes in battle caused by a mistake in the sound mixer of Mach9 0.4.0. No reinstall, saves stay.
+**Installed on a Mac on 30 December 2026 or earlier?** Close the game, download this project again and in its folder run `python3 mac/update.py` (add your folder if it is not the usual one). It stops crashes in battle caused by a mistake in the sound mixer of Mach9 0.4.0, repairs the mortar sight and sets both Ctrl keys to fire. No reinstall, saves stay.
 
 ## Controls in battle
 
@@ -90,7 +92,7 @@ Then in the game: the same difficulty at the bottom of both main menus, multipla
 | E | get in and out of vehicles |
 | R and F | gun up and down |
 
-Ctrl fires since 1.1. If you installed 1.0 on a Mac, set it in Options, Controls. On a Mac do not press Ctrl with the arrow keys: macOS switches desktops with them. Walk with W A S D.
+Ctrl fires since 1.1. On a Mac do not press Ctrl with the arrow keys: macOS switches desktops with them. Walk with W A S D.
 
 ## Problems
 
@@ -100,15 +102,16 @@ Ctrl fires since 1.1. If you installed 1.0 on a Mac, set it in Options, Controls
 | "Not the game with the HD mod 1.0" | install version 1.0 of the mod first; the patch does not fit other versions |
 | The game is not in the list | the host starts first; check the address, Tailscale and the firewall |
 | Thrown out of a battle | do not minimize the game in your turn: the server drops a player after 15 silent seconds |
+| The sight of a mortar or rocket launcher looks at the ground | update to 1.2, or bring the camera back to its usual distance with the wheel |
 | Crash | open an Issue with `hogs.log` and `hogsdraw.log`; look through them first, they can hold names and addresses |
 
 ## Tested and not tested
 
-**Tested:** two copies of the game on a Mac agreed in every turn of the first six against the computer; victory and a second battle in a row; a usual network battle between a Mac and a Windows laptop; the Windows patch in Wine (install, repeat, update from 1.0, foreign version, empty folder); the Mac installer with a GOG copy, up to the loading of the game.
+**Tested:** two copies of the game on a Mac agreed in every turn of the first six against the computer; victory and a second battle in a row; a usual network battle between a Mac and a Windows laptop; the Windows patch in Wine (install, repeat, update from 1.0 and 1.1, foreign version, empty folder); the Mac installer with a GOG copy, up to the loading of the game.
 
-The Mac sound fix: a separate sound test made 4044 writes past the end of the buffer in 10 seconds before it and none after it.
+The Mac sound fix: a separate sound test made 4044 writes past the end of the buffer in 10 seconds before it and none after it. The sight: the mod's camera code, run by itself at 50, 125 and 200 %, no longer changes the tilt.
 
-**Not tested:** the Mac sound fix in long play; version 1.1 on real Windows; a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
+**Not tested:** the Mac sound fix in long play; the new sight in a battle; version 1.2 on real Windows; a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
 
 **Known:** a second network battle in a row sometimes broke off; restarting the host's game helps. The pigs are silent in network battles, as in the original.
 
