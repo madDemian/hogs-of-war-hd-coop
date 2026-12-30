@@ -31,7 +31,9 @@ Windows 10 or 11 (64-bit), a DirectX 11 graphics card, about 4.5 GB of disk spac
 
 Windows may warn that the file has no paid signature: *More info*, *Run anyway*. You can also [build it yourself](#build).
 
-**Undo:** in the game folder delete `warhogs_.exe` and rename `warhogs_.exe.before-coop` to `warhogs_.exe`. Do this before you remove or reinstall the HD mod too.
+**Update from 1.0:** run the new `Hogs-Coop-Patch.exe` on the same folder. Saves and settings stay.
+
+**Undo:** in the game folder delete `warhogs_.exe` and `ddraw.dll`, then take `.before-coop` off the names `warhogs_.exe.before-coop` and `ddraw.dll.before-coop`. Do this before you remove or reinstall the HD mod too.
 
 ## Install on a Mac
 
@@ -78,13 +80,15 @@ Then in the game: the same difficulty at the bottom of both main menus, multipla
 |---|---|
 | W A S D, arrows | walk and turn |
 | mouse | turn and aim |
-| left button | fire, hold for a longer throw |
+| left button or Ctrl | fire, hold for a longer throw |
 | right button | look through the sight |
 | wheel | camera nearer and farther |
 | Q or press the wheel | weapons |
 | Space | jump |
 | E | get in and out of vehicles |
 | R and F | gun up and down |
+
+Ctrl fires since 1.1. If you installed 1.0 on a Mac, set it in Options, Controls instead of installing again. On a Mac do not press Ctrl with the arrow keys: macOS switches desktops with them. Walk with W A S D.
 
 ## Problems
 
@@ -98,9 +102,9 @@ Then in the game: the same difficulty at the bottom of both main menus, multipla
 
 ## Tested and not tested
 
-**Tested:** two copies of the game on a Mac agreed in every turn of the first six against the computer; victory and a second battle in a row; a usual network battle between a Mac and a Windows laptop; the Windows patch in Wine (install, repeat, foreign version, empty folder); the Mac installer with a GOG copy, up to the loading of the game.
+**Tested:** two copies of the game on a Mac agreed in every turn of the first six against the computer; victory and a second battle in a row; a usual network battle between a Mac and a Windows laptop; the Windows patch in Wine (install, repeat, update from 1.0, foreign version, empty folder); the Mac installer with a GOG copy, up to the loading of the game.
 
-**Not tested:** a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
+**Not tested:** version 1.1 on real Windows; a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
 
 **Known:** a second network battle in a row sometimes broke off; restarting the host's game helps. The pigs are silent in network battles, as in the original.
 

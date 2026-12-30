@@ -5,6 +5,7 @@ Unicode true
 !include "FileFunc.nsh"
 !include "${W}/sums.nsh"
 ; For Hogs of War with the HD mod 1.0: two people against the computer over the network, and the address of the server.
+; Both Ctrl keys fire: two bytes in ddraw.dll of the mod.
 ; Silent: Hogs-Coop-Patch.exe /S [/SERVER=address] [/NAME=player] [/D=game folder]
 Name "Hogs of War HD Co-op"
 OutFile "${OUT}"
@@ -28,7 +29,7 @@ Page custom NetPage NetLeave
   LangString ${NAME} ${LANG_ENGLISH} "${EN}"
   LangString ${NAME} ${LANG_RUSSIAN} "${RU}"
 !macroend
-!insertmacro T T_WELCOME "Adds network battles of two people against the computer. Your saves, pictures and other settings stay as they are.$\r$\n$\r$\nThe other player needs the same patch.$\r$\n$\r$\nClose the game first." "Патч добавляет бой по сети вдвоём против компьютера. Сохранения, картинки и остальные настройки не меняются.$\r$\n$\r$\nТакой же патч нужен и второму игроку.$\r$\n$\r$\nСначала закройте игру."
+!insertmacro T T_WELCOME "Adds network battles of two people against the computer, and Ctrl fires. Your saves, pictures and other settings stay as they are.$\r$\n$\r$\nThe other player needs the same patch.$\r$\n$\r$\nClose the game first." "Патч добавляет бой по сети вдвоём против компьютера и выстрел на Ctrl. Сохранения, картинки и остальные настройки не меняются.$\r$\n$\r$\nТакой же патч нужен и второму игроку.$\r$\n$\r$\nСначала закройте игру."
 !insertmacro T T_DIR "The folder of Hogs of War with the HD mod 1.0 installed." "Папка Hogs of War, куда уже установлен HD-мод 1.0."
 !insertmacro T T_DONE "Done" "Готово"
 !insertmacro T T_FINISH "The computer teams appear when one player takes Tommy's Trotters and the other Garlic Grunts.$\r$\n$\r$\nAny other nations give the usual battle against each other." "Боты появятся, когда один игрок берёт «Пятачок Томми», а другой «Хряк Гарлик».$\r$\n$\r$\nС любыми другими нациями будет обычный бой друг против друга."
@@ -41,6 +42,8 @@ Page custom NetPage NetLeave
 !insertmacro T E_WRITE "The file could not be written. Close the game and try again." "Не удалось записать файл. Закройте игру и попробуйте снова."
 !insertmacro T E_INI "The network settings could not be written. The game itself is patched." "Настройки сети не записались. Сама игра уже с патчем."
 !insertmacro T T_HAS "The patch is already there." "Патч уже стоит."
+!insertmacro T T_NOKEY "This ddraw.dll is not one the patch knows: Ctrl stays as it was." "Незнакомая версия ddraw.dll: клавиша Ctrl осталась как была."
+!insertmacro T E_KEY "Ctrl could not be set to fire. The game itself is patched." "Не удалось поставить выстрел на Ctrl. Сама игра уже с патчем."
 Var Bin
 Var Exe
 Var Server
@@ -58,6 +61,49 @@ Function CheckSum
   Pop $3
   Pop $4
 FunctionEnd
+; ddraw.dll with the checksum OLD: Ctrl as another key to fire (5) and not to look through the sight (8). AT = the first of two bytes.
+!macro CTRL OLD AT NEW
+  StrCpy $1 "$INSTDIR\ddraw.dll"
+  StrCpy $2 ${OLD}
+  Call CheckSum
+  ${If} $3 == 0
+    ClearErrors
+    CopyFiles /SILENT "$1" "$1.new"
+    FileOpen $0 "$1.new" a
+    ${IfNot} ${Errors}
+      FileSeek $0 ${AT}
+      FileWriteByte $0 5
+      FileSeek $0 1 CUR
+      FileWriteByte $0 5
+      FileClose $0
+    ${EndIf}
+    StrCpy $1 "$INSTDIR\ddraw.dll.new"
+    StrCpy $2 ${NEW}
+    Call CheckSum
+    ${If} $3 != 0
+      Delete "$1"
+      !insertmacro FAIL 9 "$(E_KEY)"
+    ${EndIf}
+    Delete "$INSTDIR\ddraw.dll.before-coop"
+    ClearErrors
+    Rename "$INSTDIR\ddraw.dll" "$INSTDIR\ddraw.dll.before-coop"
+    ${If} ${Errors}
+      Delete "$1"
+      !insertmacro FAIL 9 "$(E_KEY)"
+    ${EndIf}
+    Rename "$1" "$INSTDIR\ddraw.dll"
+    ${If} ${Errors}
+      Rename "$INSTDIR\ddraw.dll.before-coop" "$INSTDIR\ddraw.dll"
+      !insertmacro FAIL 9 "$(E_KEY)"
+    ${EndIf}
+    Goto keys_done
+  ${EndIf}
+  StrCpy $2 ${NEW}
+  Call CheckSum
+  ${If} $3 == 0
+    Goto keys_done
+  ${EndIf}
+!macroend
 Function .onInit
   StrCpy $Bin "$SYSDIR"
   ${GetParameters} $0
@@ -173,4 +219,9 @@ Section
   ${If} ${Errors}
     !insertmacro FAIL 8 "$(E_INI)"
   ${EndIf}
+  ; the mod 1.0, and a later test build of it
+  !insertmacro CTRL bd66f5c383790fc9c81b962e2b595f74ff9448e130e59550ccc18cd2f8d22fd9 524590 c12ee6a13194b0e013a8349a8272421e8d97ce0c593b42552806bf7d4ebcdb80
+  !insertmacro CTRL 88c20c0cc01f115fad7c6fab6f2ff28705d29662da5d5f52cc7fe540deddffd5 511078 44dd5d4fe83e9c368411ea17cc4d37395eff8b13b34def284c8037b81457e4a0
+  DetailPrint "$(T_NOKEY)"
+  keys_done:
 SectionEnd
