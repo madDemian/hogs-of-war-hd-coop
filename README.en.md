@@ -109,9 +109,9 @@ Ctrl fires since 1.1. On a Mac do not press Ctrl with the arrow keys: macOS swit
 
 **Tested:** two copies of the game on a Mac agreed in every turn of the first six against the computer; victory and a second battle in a row; a usual network battle between a Mac and a Windows laptop; the Windows patch in Wine (install, repeat, update from 1.0 and 1.1, foreign version, empty folder); the Mac installer with a GOG copy, up to the loading of the game.
 
-The Mac sound fix: a separate sound test made 4044 writes past the end of the buffer in 10 seconds before it and none after it. The sight: the mod's camera code, run by itself at 50, 125 and 200 %, no longer changes the tilt.
+The Mac sound fix: a separate sound test made 4044 writes past the end of the buffer in 10 seconds before it and none after it. In the game: two campaign sessions of about 50 minutes without a crash, where it used to crash after 11 and 23 minutes. The sight: the mod's camera code, run by itself at 50, 125 and 200 %, no longer changes the tilt, and in a battle on a Mac the mortar sight looks the right way.
 
-**Not tested:** the Mac sound fix in long play; the new sight in a battle; version 1.2 on real Windows; a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
+**Not tested:** version 1.2 on real Windows; a whole battle against the computer between two real computers, one of them with Windows; a Steam copy; the server on Windows; Russian through the Mac installer.
 
 **Known:** a second network battle in a row sometimes broke off; restarting the host's game helps. The pigs are silent in network battles, as in the original.
 
